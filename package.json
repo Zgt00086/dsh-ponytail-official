@@ -1,7 +1,7 @@
 {
   "name": "dsh-ponytail-official",
-  "version": "5.3.3",
-  "description": "DietrichGebert/ponytail official ruleset and six skills for DeepSeek Harness, self-maintained local plugin. Content synced verbatim from upstream tag v5.3.3.",
+  "version": "5.4.0",
+  "description": "DietrichGebert/ponytail official ruleset and seven skills for DeepSeek Harness, self-maintained local plugin. Content synced verbatim from upstream tag v5.4.0.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -14,10 +14,12 @@
     "AGENTS.md",
     "cordis.patch.yml",
     "update-from-upstream.ps1",
+    "update-from-upstream.sh",
     "README.md"
   ],
   "scripts": {
-    "update-from-upstream": "powershell -NoProfile -ExecutionPolicy Bypass -File ./update-from-upstream.ps1"
+    "update-from-upstream": "powershell -NoProfile -ExecutionPolicy Bypass -File ./update-from-upstream.ps1",
+    "update-from-upstream:sh": "bash ./update-from-upstream.sh"
   },
   "dependencies": {
     "yaml": "^2.4.2"

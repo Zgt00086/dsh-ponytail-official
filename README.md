@@ -2,12 +2,12 @@
 
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) 官方正文的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件。
 
-技能正文与 always-on 规则**逐字同步自上游 tag**，不做任何改写或裁剪。当前对齐：**v5.3.3**
+技能正文与 always-on 规则**逐字同步自上游 tag**，不做任何改写或裁剪。当前对齐：**v5.4.0**
 
 ## 它做什么
 
 - **always-on 规则注入**：官方 `AGENTS.md` 原文，经 `systemPrompt.section`（order 50）进入每个会话
-- **6 个 skill**：`/ponytail`、`/ponytail-review`、`/ponytail-audit`、`/ponytail-debt`、`/ponytail-gain`、`/ponytail-help`
+- **7 个 skill**：`/ponytail`、`/ponytail-review`、`/ponytail-audit`、`/ponytail-debt`、`/ponytail-gain`、`/ponytail-task-to-pr`、`/ponytail-help`
 - 零 tool 注册、零配置面、零落盘状态——卸载即彻底消失，不留任何文件
 
 ## 安装
@@ -28,7 +28,7 @@ New-Item -ItemType SymbolicLink `
 # 4. 重启 DSH
 ```
 
-生效判据：DSH 日志出现 `[ponytail-official] 已激活`，会话输入 `/` 能看到 6 个 ponytail 技能。
+生效判据：DSH 日志出现 `[ponytail-official] 已激活`，会话输入 `/` 能看到 7 个 ponytail 技能。
 
 `yaml` 依赖已 vendor 在 `node_modules/yaml`，克隆后无需 `npm install` 即可运行。
 
@@ -78,6 +78,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\dsh-plugins\dsh-ponytail-
 
 ## 更新（跟官方新版本）
 
+手机 / Linux（不需要电脑）：
+
+```bash
+cd ~/.dsh/plugins/dsh-ponytail-official
+git pull --ff-only
+bash update-from-upstream.sh        # 默认跟最新 tag，也可 bash update-from-upstream.sh v5.4.0
+git add -A && git commit -m "sync: upstream v5.4.0" && git push
+```
+
+Windows：
+
 ```powershell
 # 先更新上游真源
 git -C D:\ponytail-upstream fetch --tags --force
@@ -86,8 +97,9 @@ git -C D:\ponytail-upstream fetch --tags --force
 powershell -NoProfile -ExecutionPolicy Bypass -File D:\dsh-plugins\dsh-ponytail-official\update-from-upstream.ps1
 ```
 
-脚本从上游 clone 读取 `skills/` 与 `AGENTS.md`，覆盖进插件并对齐 `package.json` 版本号。
-上游路径默认取插件同级目录的 `ponytail-upstream`，找不到再找 `D:\ponytail-upstream`，也可用 `-Upstream <path>` 指定。
+两个脚本都从上游 clone 读取 `skills/` 与 `AGENTS.md`，覆盖进插件并对齐 `package.json` 版本号；
+`.sh` 找不到上游 clone 时会自动克隆到插件同级目录的 `ponytail-upstream`。
+`.ps1` 的上游路径默认取插件同级目录的 `ponytail-upstream`，找不到再找 `D:\ponytail-upstream`，也可用 `-Upstream <path>` 指定。
 
 ## 卸载
 
@@ -105,10 +117,11 @@ Remove-Item "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\dsh-ponytail-of
 
 ```
 lib/index.js              插件入口：注册 SkillProvider + 注入 AGENTS.md
-skills/                   6 个 SKILL.md（上游原文）
+skills/                   7 个 SKILL.md（上游原文）
 AGENTS.md                 上游规则原文
 cordis.patch.yml          bundle 挂载声明
 update-from-upstream.ps1  上游同步脚本
+update-from-upstream.sh   上游同步脚本（手机 / Linux）
 node_modules/yaml         vendored 依赖（自包含）
 ```
 
